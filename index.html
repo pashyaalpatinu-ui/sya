@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" type="text/css" href="bootstrap/dist/css/bootstrap.min.css">
+	<title>Aplikasi Kasir</title>
+	<style>
+		.menu {
+			cursor: pointer;
+			height: 100px;
+		}
+		@media print {
+			body * {
+				visibility: hidden;
+			}
+			#struk, #struk * {
+				visibility: visible;
+			}
+			#struk {
+				position: absolute;
+				left: 0;
+				top: 0;
+				width: 100%;
+			}
+		}
+	</style>
+
+</head>
+<body class="bg-light">
+
+	<!-- NAVBAR -->
+	<nav style="background-color: blue;" class="navbar navbar-dark px-3">
+		<span style="background-color: blue;" class="navbar-brand mb-0 h5">Kasir Cafe</span>
+		<span class="badge bg-light text-dark">
+			🛒 Pesanan: <span id="jumlahPesanan">0</span>
+		</span>
+	</nav>
+
+	<br>
+
+	<div class="container">
+		<h1 style="color: darkblue; text-shadow: 2px 2px 5px gray;">Minuman</h1>
+	</div>
+	
+	<div class="container">
+		<div class="row">
+			<div class="col-sm-9">
+				<div class="row">
+					<div class="col-sm-3">
+						<div class="card" style="cursor: pointer;" onclick="tambahItem('Matcha',20000)">
+							<img src="maca.jpeg" class="card-img-top" alt="...">
+							<div class="card-body">
+								<p style="font-weight: bold; font-size: 15px; text-shadow: 2px 2px 5px gray;">Matcha</p>
+								<div style="color: blue; font-weight: bold; text-shadow: 2px 2px 5px gray; font-size: 15px;" class="price">Rp 20.000</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-sm-3">
+						<div class="card" style="cursor: pointer;" onclick="tambahItem('Red Velvet',20000)">
+							<img style="height: " src="redvevet.jpeg" class="card-img-top" alt="...">
+							<div class="card-body">
+								<p style="font-weight: bold; font-size: 15px; text-shadow: 2px 2px 5px gray;">Red Velvet</p>
+								<div style="color: blue; font-weight: bold; text-shadow: 2px 2px 5px gray; font-size: 15px;" class="price">Rp 20.000</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-sm-3">
+						<div class="card" style="cursor: pointer;" onclick="tambahItem('Vanilla Latte',25000)">
+							<img style="height: 184px" src="vanilla.jpeg" class="card-img-top" alt="...">
+							<div class="card-body">
+								<p style="font-weight: bold; font-size: 15px; text-shadow: 2px 2px 5px gray;">Vanila Latte</p>
+								<div style="color: blue; font-weight: bold; text-shadow: 2px 2px 5px gray; font-size: 15px;" class="price">Rp 25.000</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-sm-3">
+						<div class="card" style="cursor: pointer;" onclick="tambahItem('Americano',15000)">
+							<img style="height: 184px" src="americano.jpeg" class="card-img-top" alt="...">
+							<div class="card-body">
+								<p style="font-weight: bold; font-size: 15px; text-shadow: 2px 2px 5px gray;">Americano</p>
+								<div style="color: blue; font-weight: bold; text-shadow: 2px 2px 5px gray; font-size: 15px;" class="price">Rp 15.000</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div style="background-color: white;" class="col-sm-3">
+				<!-- KERANJANG -->
+				<h5>Rincian Pesanan</h5>
+
+				<table class="table table-sm">
+					<thead>
+						<tr>
+							<th>Item</th>
+							<th>Qty</th>
+							<th>Subtotal</th>
+							<th></th>
+						</tr>
+					</thead>
+					<tbody id="keranjang"></tbody>
+				</table>
+
+				<p><b>Total: Rp <span id="total">0</span></b></p>
+
+				<input type="number" id="bayar" class="form-control mb-2"
+				placeholder="Uang Bayar" oninput="hitungKembalian()">
+
+				<p>Kembalian: Rp <span id="kembalian">0</span></p>
+
+				<button class="btn btn-danger" onclick="reset()">Reset</button>
+				<button class="btn btn-primary" onclick="cetak()">Bayar / Cetak</button>
+
+			</div>
+		</div>
+
+	</div>
+</div>
+
+<br>
+<br>
+
+<div class="container">
+	<h1 style="color: darkblue; text-shadow: 2px 2px 5px gray;">Makanan</h1>
+</div>
+
+<div class="container">
+	<div class="row">
+		<div class="col-sm-9">
+			<div class="row">
+				<div class="col-sm-3">
+					<div class="card" style="cursor: pointer;" onclick="tambahItem('Kentang Goreng',15000)">
+						<img src="ktg.jpeg" class="card-img-top" alt="...">
+						<div class="card-body">
+							<p style="font-weight: bold; font-size: 15px; text-shadow: 2px 2px 5px gray;">Kentang Goreng</p>
+							<div style="color: blue; font-weight: bold; text-shadow: 2px 2px 5px gray; font-size: 15px;" class="price">Rp 15.000</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-sm-3">
+					<div class="card" style="cursor: pointer;" onclick="tambahItem('Risol Mayo',12000)">
+						<img style="height: 184px " src="rsl.jpeg" class="card-img-top" alt="...">
+						<div class="card-body">
+							<p style="font-weight: bold; font-size: 15px; text-shadow: 2px 2px 5px gray;">Risol Mayo</p>
+							<div style="color: blue; font-weight: bold; text-shadow: 2px 2px 5px gray; font-size: 15px;" class="price">Rp 12.000</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-sm-3">
+					<div class="card" style="cursor: pointer;" onclick="tambahItem('Nsi Goreng Special',25000)">
+						<img style="height: 184px" src="nsgr.jpeg" class="card-img-top" alt="...">
+						<div class="card-body">
+							<p style="font-weight: bold; font-size: 15px; text-shadow: 2px 2px 5px gray;">Nasi Goreng Special</p>
+							<div style="color: blue; font-weight: bold; text-shadow: 2px 2px 5px gray; font-size: 15px;" class="price">Rp 25.000</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-sm-3">
+					<div class="card" style="cursor: pointer;" onclick="tambahItem('Mie Kuning',20000)">
+						<img style="height: 184px" src="mie.jpeg" class="card-img-top" alt="...">
+						<div class="card-body">
+							<p style="font-weight: bold; font-size: 15px; text-shadow: 2px 2px 5px gray;">Mie Kuning</p>
+							<div style="color: blue; font-weight: bold; text-shadow: 2px 2px 5px gray; font-size: 15px;" class="price">Rp 20.000</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+</div>
+
+
+<br>
+<br>
+<br>
+
+
+<!-- STRUK -->
+<div id="struk" class="struk">
+	<div class="text-center">
+		<img src="logo.png" class="logo-struk">
+		<h6>Kasir Cafe</h6>
+		<small>Jl. Contoh No. 123</small>
+		<hr>
+	</div>
+
+	<ul id="strukList" class="list-unstyled"></ul>
+
+	<hr>
+
+	<p>Total : Rp <span id="strukTotal"></span></p>
+	<p>Bayar : Rp <span id="strukBayar"></span></p>
+	<p>Kembali : Rp <span id="strukKembali"></span></p>
+
+	<hr>
+	<p class="text-center">Terima Kasih 🙏</p>
+</div>
+
+<style>
+	.struk {
+		width: 280px; /* ukuran thermal 58mm */
+		font-size: 12px;
+		margin: auto;
+	}
+
+	.logo-struk {
+		width: 80px;
+		margin-bottom: 5px;
+	}
+
+	@media print {
+		body * {
+			visibility: hidden;
+		}
+		.struk, .struk * {
+			visibility: visible;
+		}
+		.struk {
+			position: absolute;
+			left: 0;
+			top: 0;
+		}
+	}
+</style>
+
+
+<script>
+	let cart = {};
+
+	function tambahItem(nama, harga){
+		if(cart[nama]) cart[nama].qty++;
+		else cart[nama] = {harga:harga, qty:1};
+		render();
+	}
+
+	function render(){
+		let tbody = document.getElementById("keranjang");
+		tbody.innerHTML = "";
+		let total = 0;
+		let jumlah = 0;
+
+		for(let item in cart){
+			let sub = cart[item].harga * cart[item].qty;
+			total += sub;
+			jumlah += cart[item].qty;
+
+			tbody.innerHTML += `
+    <tr>
+      <td>${item}</td>
+      <td>
+        <button onclick="ubahQty('${item}',-1)">-</button>
+        ${cart[item].qty}
+        <button onclick="ubahQty('${item}',1)">+</button>
+      </td>
+      <td>Rp ${sub}</td>
+      <td><button onclick="hapus('${item}')">🗑</button></td>
+			</tr>`;
+		}
+
+		document.getElementById("total").innerText = total;
+		document.getElementById("jumlahPesanan").innerText = jumlah;
+	}
+
+	function ubahQty(item, nilai){
+		cart[item].qty += nilai;
+		if(cart[item].qty <= 0) delete cart[item];
+		render();
+	}
+
+	function hapus(item){
+		delete cart[item];
+		render();
+	}
+
+	function hitungKembalian(){
+		let bayar = document.getElementById("bayar").value;
+		let total = document.getElementById("total").innerText;
+		document.getElementById("kembalian").innerText = bayar - total;
+	}
+
+	function reset(){
+		cart = {};
+		render();
+		document.getElementById("bayar").value = "";
+		document.getElementById("kembalian").innerText = 0;
+	}
+
+	function cetak(){
+		let list = document.getElementById("strukList");
+		list.innerHTML = "";
+		let total = 0;
+
+		for(let item in cart){
+			let sub = cart[item].harga * cart[item].qty;
+			total += sub;
+			list.innerHTML += `<li>${item} x${cart[item].qty} - Rp ${sub}</li>`;
+		}
+
+		document.getElementById("strukTotal").innerText = total;
+		document.getElementById("strukBayar").innerText =
+		document.getElementById("bayar").value;
+		document.getElementById("strukKembali").innerText =
+		document.getElementById("kembalian").innerText;
+
+		window.print();
+	}
+</script>
+
+</body>
+</html>
